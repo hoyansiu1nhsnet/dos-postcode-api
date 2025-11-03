@@ -33,27 +33,19 @@ resource "aws_iam_policy" "service_account_policy" {
   path        = "/"
   description = "Postcode IAM role policies"
 
-  # Terraform's "jsonencode" function converts a
-  # Terraform expression result to valid JSON syntax.
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
       {
+        Sid    = "AllowGetItemOnSpecificDynamoDBTable"
+        Effect = "Allow"
         Action = [
-          "ec2:*",
-          "s3:*",
-          "dynamodb:*",
-          "ecr:*",
-          "lambda:*",
-          "es:*",
-          "rds:*",
-          "iam:*",
-          "ecr:BatchGetImage"
-
+          "dynamodb:GetItem"
         ]
-        Effect   = "Allow"
-        Resource = "*"
-      },
+        Resource = [
+          "arn:aws:dynamodb:${var.aws_region}:${var.aws_account_id}:table/uec-sf-pc-${var.profile}-postcode-location-mapping"
+        ]
+      }
     ]
   })
 }
