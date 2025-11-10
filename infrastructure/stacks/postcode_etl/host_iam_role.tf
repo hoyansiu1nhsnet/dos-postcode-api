@@ -37,10 +37,10 @@ resource "aws_iam_policy" "service_account_policy" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid    = "AllowGetItemOnSpecificDynamoDBTable"
+        Sid    = "AllowAccessOnlyOnSpecificDynamoDBTable"
         Effect = "Allow"
         Action = [
-          "dynamodb:GetItem"
+          "dynamodb:*"
         ]
         Resource = [
           "arn:aws:dynamodb:${var.aws_region}:${var.aws_account_id}:table/uec-sf-pc-${var.profile}-postcode-location-mapping"
